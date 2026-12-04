@@ -195,10 +195,6 @@ void Wizard::OnHorizontalCollision(const float minOverlap, AABBColliderComponent
     if(other->GetLayer() == ColliderLayer::Player){
         mGame->GetPlayer()->OnHorizontalCollision(-minOverlap, mColliderComponent);
     }
-
-    if (other->GetLayer() == ColliderLayer::Attack) {
-        Kill();
-    }
 }
 
 
@@ -210,15 +206,12 @@ void Wizard::OnVerticalCollision(const float minOverlap, AABBColliderComponent* 
             mGame->GetPlayer()->OnVerticalCollision(-minOverlap, mColliderComponent);
         }
     }
-
-    if (other->GetLayer() == ColliderLayer::Attack) {
-        Kill();
-    }
 }
 
 void Wizard::Kill(){
     if (mState != ActorState::Destroy) {
         mState = ActorState::Destroy;
+        mColliderComponent->SetEnabled(false);
         int number = rand() % 6;
         std::string sound = "monster/pain"+std::to_string(number)+".wav";
         mGame->GetAudio()->PlaySound(sound);

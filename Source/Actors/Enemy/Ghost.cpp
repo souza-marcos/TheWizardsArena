@@ -128,10 +128,6 @@ void Ghost::OnHorizontalCollision(const float minOverlap, AABBColliderComponent*
     if(other->GetLayer() == ColliderLayer::Player){
         mGame->GetPlayer()->OnHorizontalCollision(-minOverlap, mColliderComponent);
     }
-
-    if (other->GetLayer() == ColliderLayer::Attack) {
-        Kill();
-    }
 }
 
 void Ghost::OnVerticalCollision(const float minOverlap, AABBColliderComponent* other){
@@ -141,15 +137,12 @@ void Ghost::OnVerticalCollision(const float minOverlap, AABBColliderComponent* o
             mGame->GetPlayer()->OnVerticalCollision(-minOverlap, mColliderComponent);
         }
     }
-
-    if (other->GetLayer() == ColliderLayer::Attack) {
-        Kill();
-    }
 }
 
 void Ghost::Kill(){
     if (mState != ActorState::Destroy) {
         mState = ActorState::Destroy;
+        mColliderComponent->SetEnabled(false);
         mGame->DecreaseEnemiesAlive();
 
         new Puff(mGame, GetPosition());

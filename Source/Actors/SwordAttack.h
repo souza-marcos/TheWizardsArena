@@ -1,20 +1,13 @@
-//
-// Created by fgomide on 6/29/25.
-//
+#pragma once
 
-#ifndef SWORD_ATTACK_H
-#define SWORD_ATTACK_H
 #include "Projectile.h"
 
-
-class SwordAttack : public Projectile{
+class SwordAttack : public Projectile
+{
 public:
-    explicit SwordAttack(class Game* game, class Player* owner, float deathTimer, Vector2 position);
+    SwordAttack(class Game* game, class Player* owner, float deathTimer);
+    void OnUpdate(float deltaTime) override;
 
-    void OnHorizontalCollision(const float minOverlap, AABBColliderComponent* other) override;
-    void OnVerticalCollision(const float minOverlap, AABBColliderComponent* other) override;
+private:
+    void FollowOwner();
 };
-
-
-
-#endif //SWORD_ATTACK_H

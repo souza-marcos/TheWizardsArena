@@ -32,9 +32,6 @@ Warrior::Warrior(Game *game, float forwardSpeed, float jumpSpeed, int HP)
 
     mHpCounter = HP;
     mInvincibilityTimer = -1;
-
-    // mAttackProjectile = new SwordAttack(mGame, 1.0f);
-    // mAttackProjectile->SetState(ActorState::Paused);
 }
 
 void Warrior::OnProcessInput(const uint8_t* state)
@@ -93,21 +90,10 @@ void Warrior::OnUpdate(float deltaTime)
     //SDL_Log("Warrior HP %d", mHpCounter);
     mAttackTimer -= deltaTime;
     mAttackCooldown -= deltaTime;
-    mAttackEffectTimer -= deltaTime;
     mInvincibilityTimer -= deltaTime;
 
     if (mAttackTimer <= 0.0f) {
         mIsAttacking = false;
-    }
-
-    if (mAttackEffectTimer > 0.0f) {
-        mAttackProjectile->SetRotation(mRotation);
-        if (mRotation != Math::Pi) {
-            mAttackProjectile->SetPosition(GetPosition() + Vector2(100, 0));
-        } else {
-            //auto xOffset = (mColliderComponent->GetMax() - mColliderComponent->GetMin()).x;
-            mAttackProjectile->SetPosition(GetPosition() - Vector2(30, 0));
-        }
     }
 
     if (mRigidBodyComponent && mRigidBodyComponent->GetVelocity().y != 0)
@@ -149,10 +135,7 @@ void Warrior::ManageAnimations()
 }
 
 void Warrior::Attack() {
-    mAttackEffectTimer = .4f;
-    auto xOffset = (mColliderComponent->GetMax() - mColliderComponent->GetMin()).x;
-
-    mAttackProjectile = new SwordAttack(mGame, this, mAttackEffectTimer, Vector2(2*xOffset, 0));
+    new SwordAttack(mGame, this, .4f);
 
     auto rand = Random::GetIntRange(1, 4);
     GetGame()->GetAudio()->PlaySound("Player/hit" + std::to_string(rand) + ".ogg");

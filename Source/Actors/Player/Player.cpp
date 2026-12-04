@@ -18,10 +18,8 @@ Player::Player(Game *game, int healthPoints, float forwardSpeed, float jumpSpeed
     , mIsAttacking(false)
     , mAttackTimer(0)
     , mAttackCooldown(0)
-    , mAttackEffectTimer(0)
     , mDyingTimer(0)
     , mHpCounter(healthPoints)
-    ,mAttackProjectile(nullptr)
 {
     mRigidBodyComponent = nullptr;
     mColliderComponent = nullptr;

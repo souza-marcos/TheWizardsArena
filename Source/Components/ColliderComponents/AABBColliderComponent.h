@@ -30,12 +30,12 @@ class AABBColliderComponent : public Component
 public:
     // Collider ignore map
     const std::map<ColliderLayer, const std::set<ColliderLayer>> ColliderIgnoreMap = {
-        {ColliderLayer::Player, {ColliderLayer::None}},
+        {ColliderLayer::Player, {ColliderLayer::None, ColliderLayer::Attack}},
         {ColliderLayer::Enemy,  {ColliderLayer::None, ColliderLayer::Explosion}},
-        {ColliderLayer::Goblin,  {ColliderLayer::None, ColliderLayer::Explosion}},
-        {ColliderLayer::Wizard, {ColliderLayer::None, ColliderLayer::Explosion}},
+        {ColliderLayer::Goblin,  {ColliderLayer::None, ColliderLayer::Attack, ColliderLayer::Explosion}},
+        {ColliderLayer::Wizard, {ColliderLayer::None, ColliderLayer::Attack, ColliderLayer::Explosion}},
         {ColliderLayer::Blocks, {ColliderLayer::None, ColliderLayer::Blocks, ColliderLayer::Explosion, ColliderLayer::Attack}},
-        {ColliderLayer::Ghost, {ColliderLayer::None, ColliderLayer::Blocks, ColliderLayer::Goblin, ColliderLayer::Ghost, ColliderLayer::Platform, ColliderLayer::Explosion}},
+        {ColliderLayer::Ghost, {ColliderLayer::None, ColliderLayer::Attack, ColliderLayer::Blocks, ColliderLayer::Goblin, ColliderLayer::Ghost, ColliderLayer::Platform, ColliderLayer::Explosion}},
         {ColliderLayer::Attack, {ColliderLayer::None, ColliderLayer::Blocks, ColliderLayer::Player}},
         {ColliderLayer::Platform, {ColliderLayer::None, ColliderLayer::Blocks, ColliderLayer::Platform, ColliderLayer::Ghost}},
         {ColliderLayer::Explosion, {ColliderLayer::None, ColliderLayer::Blocks, ColliderLayer::Explosion, ColliderLayer::Ghost, ColliderLayer::Wizard, ColliderLayer::Goblin, ColliderLayer::Platform}},

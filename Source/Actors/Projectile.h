@@ -20,16 +20,12 @@ public:
 
     void OnUpdate(float deltaTime) override;
 
-    void OnHorizontalCollision(float minOverlap, AABBColliderComponent* other) override = 0;
-    void OnVerticalCollision(float minOverlap, AABBColliderComponent* other) override = 0;
-
 protected:
     float mDeathTimer;
 
     ProjectileType mType;
 
     class DrawAnimatedComponent* mDrawComponent;
-    class RigidBodyComponent* mRigidBodyComponent;
     class AABBColliderComponent* mColliderComponent;
 
     class Player* mOwner;

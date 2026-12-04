@@ -14,7 +14,6 @@ Projectile::Projectile(Game* game, Player* owner, ProjectileType type, const flo
         ,mDeathTimer(deathTimer)
         ,mType(type)
         ,mDrawComponent(nullptr)
-        ,mRigidBodyComponent(nullptr)
         ,mColliderComponent(nullptr)
         ,mOwner(owner)
 {

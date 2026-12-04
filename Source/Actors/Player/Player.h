@@ -43,7 +43,6 @@ protected:
     // Timers
     float mAttackTimer;
     float mAttackCooldown;
-    float mAttackEffectTimer;
     float mDyingTimer;
     float mInvincibilityTimer;
 
@@ -56,7 +55,6 @@ protected:
     class AABBColliderComponent* mColliderComponent;
 
     // Attack
-    Projectile* mAttackProjectile;
 
     float mSpikesCollisionVelocity = -400000.0f;
 };
