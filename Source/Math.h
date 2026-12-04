@@ -204,9 +204,11 @@ public:
 	// Normalize this vector
 	void Normalize()
 	{
-		float length = Length();
-		x /= length;
-		y /= length;
+		const float length = Length();
+		if (length > 0.0f) {
+			x /= length;
+			y /= length;
+		}
 	}
 
 	// Normalize the provided vector

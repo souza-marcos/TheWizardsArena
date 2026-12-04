@@ -128,17 +128,9 @@ void Goblin::PatrolAction(float deltaTime){
 void Goblin::PersueAction(float deltaTime){
     if(!mGame->GetPlayer()) return;
 
-    auto playerPosition = mGame->GetPlayer()->GetPosition();
-    auto force = (playerPosition - GetPosition());
-    force.y = 0;
-    force.Normalize(), force *= mForwardSpeed;
-
-    // if (force.x > 0) {
-    //     mRigidBodyComponent->ApplyForce(Vector2::UnitX * mForwardSpeed);
-    // } else {
-    //     mRigidBodyComponent->ApplyForce(Vector2::UnitX * (- mForwardSpeed));
-    // }
-    mRigidBodyComponent->ApplyForce(force);
+    const float dx = mGame->GetPlayer()->GetPosition().x - GetPosition().x;
+    if (dx != 0.0f)
+        mRigidBodyComponent->ApplyForce(Vector2(dx > 0.0f ? mForwardSpeed : -mForwardSpeed, 0.0f));
 
     bool hole = CheckHole(deltaTime);
     if(hole and mIsOnGround) Jump();
