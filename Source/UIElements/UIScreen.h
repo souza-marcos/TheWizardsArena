@@ -69,6 +69,6 @@ protected:
     std::vector<UIText *> mTexts;
     std::vector<UIImage *> mImages;
 
-	Uint8 mAlpha;
-	float mTimePassed;
+	Uint8 mAlpha = 255;
+	float mTimePassed = 0.0f;
 };

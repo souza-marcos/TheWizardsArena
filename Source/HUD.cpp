@@ -10,9 +10,6 @@
 HUD::HUD(class Game* game, const std::string& fontName)
     :UIScreen(game, fontName)
 {
-    mHealth = new UIImage*[10];
-    mLost = new UIImage*[10];
-
     for (int i = 0; i < 10; i++) {
         mHealth[i] = AddImage("../Assets/Sprites/Hearth_filled.png", Vector2((CHAR_WIDTH) + CHAR_WIDTH * i, WORD_OFFSET), Vector2(CHAR_WIDTH, WORD_HEIGHT));
     }
@@ -20,11 +17,6 @@ HUD::HUD(class Game* game, const std::string& fontName)
     for (int i = 0; i < 10; i++) {
         mLost[i] = AddImage("../Assets/Sprites/Hearth_lost.png", Vector2(-500, WORD_OFFSET), Vector2(CHAR_WIDTH, WORD_HEIGHT));
     }
-}
-
-HUD::~HUD()
-{
-
 }
 
 void HUD::SetHealth(int health) const

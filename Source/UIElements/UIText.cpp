@@ -18,7 +18,8 @@ UIText::UIText(const std::string &text, class UIFont* font, int pointSize, const
 
 UIText::~UIText()
 {
-
+    if (mTextTexture)
+        SDL_DestroyTexture(mTextTexture);
 }
 
 void UIText::SetText(const std::string &text)

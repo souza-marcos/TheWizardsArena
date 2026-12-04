@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <array>
 #include <string>
 
 #include "UIElements/UIScreen.h"
@@ -18,7 +19,6 @@ public:
     const int HUD_POS_Y = 10.0f;
 
     HUD(class Game* game, const std::string& fontName);
-    ~HUD();
 
     // Reinsert the HUD elements
     // void SetTime(int time);
@@ -27,6 +27,6 @@ public:
 
 private:
     // HUD elements
-    UIImage** mHealth;
-    UIImage** mLost;
+    std::array<UIImage*, 10> mHealth;
+    std::array<UIImage*, 10> mLost;
 };
