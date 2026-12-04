@@ -13,6 +13,7 @@
 #include "AudioSystem.h"
 #include "Math.h"
 #include "SpatialHashing.h"
+#include <unordered_set>
 
 #define SIZE_MULTIPLIER 1.5
 
@@ -163,6 +164,7 @@ private:
 
     // Spatial Hashing for collision detection
     class SpatialHashing* mSpatialHashing = nullptr;
+    std::unordered_set<Actor*> mActors;
 
     // All the UI elements
     std::vector<class UIScreen*> mUIStack;

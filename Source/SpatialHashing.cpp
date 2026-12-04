@@ -7,32 +7,11 @@
 #include <algorithm>
 
 SpatialHashing::SpatialHashing(int cellSize, int width, int height)
-    : mCellSize(cellSize), mWidth(width), mHeight(height)
+    : mCellSize(cellSize)
 {
     int cols = (width + cellSize - 1) / cellSize;
     int rows = (height + cellSize - 1) / cellSize;
     mGrid.resize(rows, std::vector<std::vector<Actor*>>(cols));
-}
-
-SpatialHashing::~SpatialHashing()
-{
-    // Delete all actors
-    for (auto& row : mGrid)
-    {
-        for (auto& cell : row)
-        {
-           while(!cell.empty())
-           {
-               delete cell.back();; // Assuming ownership of actors
-           }
-
-            cell.clear();
-        }
-    }
-
-    mGrid.clear();
-    mPositions.clear();
-    mCellIndices.clear();
 }
 
 void SpatialHashing::Insert(Actor *collider)
@@ -51,7 +30,6 @@ void SpatialHashing::Insert(Actor *collider)
 
     // Insert collider into the grid cell
     mGrid[row][col].push_back(collider);
-    mPositions[collider] = position;
     mCellIndices[collider] = std::make_pair(row, col);
 }
 
@@ -67,8 +45,6 @@ void SpatialHashing::Remove(Actor *collider)
         auto& cell = mGrid[row][col];
         cell.erase(std::remove(cell.begin(), cell.end(), collider), cell.end());
 
-        // Remove from positions and indices maps
-        mPositions.erase(collider);
         mCellIndices.erase(it);
     }
 }

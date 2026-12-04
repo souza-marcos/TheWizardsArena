@@ -745,28 +745,41 @@ void Game::UpdateActors(float deltaTime)
         mPlayer->Update(deltaTime);
     }
 
-    for (auto actor : actorsOnCamera)
-    {
-        if (actor->GetState() == ActorState::Destroy)
-        {
-            delete actor;
-            if (actor == mPlayer) {
-                mPlayer = nullptr;
+    // Kill actors that left the grid, even if the camera no longer sees them.
+    // Copy the pointers because Kill() may add visual effects.
+    const std::vector<Actor*> actors(mActors.begin(), mActors.end());
+    for (auto* actor : actors) {
+        if (actor != mPlayer && actor->GetState() != ActorState::Destroy &&
+            !mSpatialHashing->Contains(actor)) {
+            const auto* collider = actor->GetComponent<AABBColliderComponent>();
+            if (collider && (collider->GetLayer() == ColliderLayer::Ghost ||
+                             collider->GetLayer() == ColliderLayer::Goblin ||
+                             collider->GetLayer() == ColliderLayer::Wizard)) {
+                actor->Kill();
+            } else {
+                actor->SetState(ActorState::Destroy);
             }
+        }
+
+        if (actor->GetState() == ActorState::Destroy) {
+            if (actor == mPlayer)
+                mPlayer = nullptr;
+            delete actor;
         }
     }
 }
 
 void Game::AddActor(Actor* actor)
 {
-    if (mSpatialHashing == nullptr) return;
-    mSpatialHashing->Insert(actor);
+    if (mActors.insert(actor).second && mSpatialHashing)
+        mSpatialHashing->Insert(actor);
 }
 
 void Game::RemoveActor(Actor* actor)
 {
-    if (mSpatialHashing == nullptr) return;
-    mSpatialHashing->Remove(actor);
+    if (mSpatialHashing)
+        mSpatialHashing->Remove(actor);
+    mActors.erase(actor);
 }
 void Game::Reinsert(Actor* actor)
 {
@@ -953,7 +966,9 @@ UIFont* Game::LoadFont(const std::string& fileName)
 
 void Game::UnloadScene()
 {
-    // Delete actors
+    while (!mActors.empty())
+        delete *mActors.begin();
+
     delete mSpatialHashing;
     mSpatialHashing = nullptr;
 
