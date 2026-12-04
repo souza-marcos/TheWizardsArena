@@ -80,13 +80,11 @@ void Warrior::OnHandleKeyPress(const int key, const bool isPressed)
         mGame->GetAudio()->PlaySound("Player/jump4.ogg");
     }
 
-    if (key == SDLK_k) {
-        if (mIsAttacking == false) {
-            mIsAttacking = true;
-            mAttackTimer = .8f;
-            mAttackCooldown = 1.0f;
-            Attack();
-        }
+    if (key == SDLK_k && isPressed && !mIsAttacking && mAttackCooldown <= 0.0f) {
+        mIsAttacking = true;
+        mAttackTimer = .8f;
+        mAttackCooldown = 1.0f;
+        Attack();
     }
 }
 
