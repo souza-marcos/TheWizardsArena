@@ -509,7 +509,7 @@ void Game::ProcessInput()
                 HandleKeyPressActors(event.key.keysym.sym, event.key.repeat == 0);
 
                 // Check if the Return key has been pressed to pause/unpause the game
-                if (event.key.keysym.sym == SDLK_RETURN)
+                if (event.key.keysym.sym == SDLK_RETURN && event.key.repeat == 0)
                 {
                     TogglePause();
                 }
@@ -588,14 +588,14 @@ void Game::TogglePause()
             mGamePlayState = GamePlayState::Paused;
 
             mAudio->PauseSound(mMusicHandle);
-            mAudio->PlaySound("Block.wav");
+            mAudio->PlaySound("Bump.wav");
         }
         else if (mGamePlayState == GamePlayState::Paused)
         {
             mGamePlayState = GamePlayState::Playing;
 
             mAudio->ResumeSound(mMusicHandle);
-            mAudio->PlaySound("Block.wav");
+            mAudio->PlaySound("Bump.wav");
         }
     }
 }
