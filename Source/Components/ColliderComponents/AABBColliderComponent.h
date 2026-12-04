@@ -61,7 +61,7 @@ public:
     bool Intersect(const AABBColliderComponent& b) const;
 
     float DetectHorizontalCollision(RigidBodyComponent *rigidBody);
-    float DetectVertialCollision(RigidBodyComponent *rigidBody);
+    float DetectVerticalCollision(RigidBodyComponent *rigidBody, float previousBottom);
 
     void SetStatic(bool isStatic) { mIsStatic = isStatic; }
 

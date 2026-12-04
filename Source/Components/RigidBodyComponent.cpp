@@ -77,11 +77,12 @@ void RigidBodyComponent::Update(float deltaTime)
 
     if(mVelocity.y != 0.0f)
     {
+        const float previousBottom = collider ? collider->GetMax().y : 0.0f;
         mOwner->SetPosition(Vector2(mOwner->GetPosition().x,
                                          mOwner->GetPosition().y + mVelocity.y * deltaTime));
 
         if (collider) {
-            collider->DetectVertialCollision(this);
+            collider->DetectVerticalCollision(this, previousBottom);
         }
 
     }

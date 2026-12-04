@@ -87,11 +87,8 @@ float AABBColliderComponent::DetectHorizontalCollision(RigidBodyComponent *rigid
         {
             float minHorizontalOverlap = GetMinHorizontalOverlap(collider);
 
-            if (this->GetLayer() == ColliderLayer::Player && collider->GetLayer() == ColliderLayer::Platform) {
-                if (this->GetOwner()->GetComponent<RigidBodyComponent>()->GetVelocity().y < 0) {
-                    return minHorizontalOverlap;
-                }
-            }
+            if (mLayer == ColliderLayer::Player && collider->GetLayer() == ColliderLayer::Platform)
+                continue;
 
             if (this->mIsRigid && collider->mIsRigid) {
                 ResolveHorizontalCollisions(rigidBody, minHorizontalOverlap);
@@ -105,7 +102,7 @@ float AABBColliderComponent::DetectHorizontalCollision(RigidBodyComponent *rigid
     return 0.0f;
 }
 
-float AABBColliderComponent::DetectVertialCollision(RigidBodyComponent *rigidBody)
+float AABBColliderComponent::DetectVerticalCollision(RigidBodyComponent *rigidBody, float previousBottom)
 {
     if (mIsStatic || !mIsEnabled) return false;
 
@@ -130,10 +127,11 @@ float AABBColliderComponent::DetectVertialCollision(RigidBodyComponent *rigidBod
         {
             float minVerticalOverlap = GetMinVerticalOverlap(collider);
 
-            if (this->GetLayer() == ColliderLayer::Player && collider->GetLayer() == ColliderLayer::Platform) {
-                if (this->GetOwner()->GetComponent<RigidBodyComponent>()->GetVelocity().y < 0) {
-                    return minVerticalOverlap;
-                }
+            if (mLayer == ColliderLayer::Player && collider->GetLayer() == ColliderLayer::Platform) {
+                const float platformTop = collider->GetMin().y;
+                if (rigidBody->GetVelocity().y <= 0.0f || previousBottom > platformTop)
+                    continue;
+                minVerticalOverlap = GetMax().y - platformTop;
             }
 
             if (this->mIsRigid && collider->mIsRigid) {
