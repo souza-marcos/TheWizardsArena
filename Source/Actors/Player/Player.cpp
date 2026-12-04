@@ -147,11 +147,13 @@ void Player::Kill()
 
     mGame->GetAudio()->PlaySound("Dead.wav");
 
-    mGame->SetGameScene(Game::GameScene::GameOver, 3);
-    // mGame->ResetGameScene(3.5f); // Reset the game scene after 3 seconds
+    mGame->PlayerDied();
 }
 
 void Player::TakeDamage() {
+    if (mIsDying || mGame->GetGamePlayState() != Game::GamePlayState::Playing)
+        return;
+
     mHpCounter -= 1;
     if (mHpCounter <= 0) {
         Kill();

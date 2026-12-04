@@ -161,6 +161,9 @@ void Warrior::Attack() {
 
 void Warrior::Kill()
 {
+    if (mIsDying || mGame->GetGamePlayState() != Game::GamePlayState::Playing)
+        return;
+
     mIsDying = true;
     //mDrawComponent->SetAnimation("Dead");
 
@@ -171,8 +174,7 @@ void Warrior::Kill()
     mGame->GetAudio()->StopAllSounds();
     mGame->GetAudio()->PlaySound("Player/lose2.ogg");
 
-    mGame->SetGameScene(Game::GameScene::GameOver, 3);
-    // mGame->ResetGameScene(3.5f); // Reset the game scene after 3 seconds
+    mGame->PlayerDied();
 }
 
 

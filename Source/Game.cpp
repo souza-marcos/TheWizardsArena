@@ -149,7 +149,6 @@ void Game::SetGameScene(Game::GameScene scene, float transitionTime)
 
 void Game::ResetGameScene(float transitionTime)
 {
-    mEnemiesAlive = 0;
     SetGameScene(mGameScene, transitionTime);
 }
 
@@ -285,7 +284,7 @@ void Game::ChangeScene()
 void Game::LoadGameOverMenu(){
     auto menu = new UIScreen(this, "Fonts/SMB.ttf");
     SetBackgroundImage("Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(mWindowWidth, mWindowHeight));
-    if (mEnemiesAlive == 0)
+    if (mRunResult == RunResult::Victory)
         menu->AddImage("Sprites/Victory.png", Vector2::Zero, Vector2(mWindowWidth + 10, 0.8 *mWindowHeight));
     else
         menu->AddImage("Sprites/GameOver.png", Vector2::Zero, Vector2(mWindowWidth + 10, 0.8 *mWindowHeight));
@@ -297,7 +296,7 @@ void Game::LoadMainMenu()
     // Esse método será usado para criar uma tela de UI e adicionar os elementos do menu principal.
     auto mainMenu = new UIScreen(this, "Fonts/Kenney Bold.ttf");
 
-    // Reset the health
+    mRunResult = RunResult::InProgress;
     mHP = 10;
 
     const Vector2 logoSize = Vector2(1080.0f, 567.42f);
@@ -565,27 +564,43 @@ void Game::TogglePause()
     }
 }
 
-void Game::ChangeRound() {
+void Game::PlayerDied()
+{
+    if (!mPlayer || mGamePlayState != GamePlayState::Playing)
+        return;
 
-    if (mEnemiesAlive == 0 && mGameScene == GameScene::Level1) {
-        SetGameScene(GameScene::Level2, 3.0f);
+    mRunResult = RunResult::Defeat;
+    mGamePlayState = GamePlayState::Leaving;
+}
+
+void Game::ChangeRound()
+{
+    if (!mPlayer)
+        return;
+
+    if (mGamePlayState == GamePlayState::Playing && mEnemiesAlive == 0) {
+        mGamePlayState = GamePlayState::LevelComplete;
+        if (mGameScene == GameScene::Level5)
+            mRunResult = RunResult::Victory;
     }
 
-    if (mEnemiesAlive == 0 && mGameScene == GameScene::Level2) {
-        SetGameScene(GameScene::Level3, 1.0f);
-    }
+    if (mSceneManagerState != SceneManagerState::None)
+        return;
 
-    if (mEnemiesAlive == 0 && mGameScene == GameScene::Level3) {
-        SetGameScene(GameScene::Level4, 1.0f);
-    }
-
-    if (mEnemiesAlive == 0 && mGameScene == GameScene::Level4) {
-        SetGameScene(GameScene::Level5, 1.0f);
-    }
-
-    if (mEnemiesAlive == 0 && mGameScene == GameScene::Level5) {
-        // mMusicHandle = mAudio->PlaySound("theme/Retro Comedy.ogg");
+    if (mRunResult != RunResult::InProgress) {
         SetGameScene(GameScene::GameOver, 3.0f);
+        return;
+    }
+
+    if (mGamePlayState != GamePlayState::LevelComplete)
+        return;
+
+    switch (mGameScene) {
+        case GameScene::Level1: SetGameScene(GameScene::Level2, 3.0f); break;
+        case GameScene::Level2: SetGameScene(GameScene::Level3, 1.0f); break;
+        case GameScene::Level3: SetGameScene(GameScene::Level4, 1.0f); break;
+        case GameScene::Level4: SetGameScene(GameScene::Level5, 1.0f); break;
+        default: break;
     }
 }
 
@@ -601,10 +616,10 @@ void Game::UpdateGame()
 
     mTicksCount = SDL_GetTicks();
 
-    if(mGamePlayState != GamePlayState::Paused)
-    {
-        // Reinsert all actors and pending actors
+    if (mGamePlayState == GamePlayState::Playing) {
         UpdateActors(deltaTime);
+        if (mPlayer && mGamePlayState == GamePlayState::Playing)
+            UpdateLevelTime(deltaTime);
     }
 
     // Reinsert audio system
@@ -633,12 +648,8 @@ void Game::UpdateGame()
     // ---------------------
     UpdateCamera();
 
-    UpdateSceneManager(deltaTime);
-
-    if (mGameScene != GameScene::MainMenu and mGameScene != GameScene::GameOver and mGameScene != GameScene::HowToPlay and mGameScene != GameScene::Credits and mGamePlayState == GamePlayState::Playing)
-        UpdateLevelTime(deltaTime);
-
     ChangeRound();
+    UpdateSceneManager(deltaTime);
 }
 
 void Game::UpdateSceneManager(float deltaTime)
@@ -688,8 +699,6 @@ void Game::UpdateLevelTime(float deltaTime)
     if (mGameTimer >= 1.0f) {
         mGameTimer = 0.0f;
         mGameTimeLimit--;
-        if (mHUD)
-            //mHUD->SetTime(mGameTimeLimit);
         if (mGameTimeLimit <= 0) {
             mPlayer->Kill();
         }

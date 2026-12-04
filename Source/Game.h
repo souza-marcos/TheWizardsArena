@@ -54,6 +54,13 @@ public:
         Leaving
     };
 
+    enum class RunResult
+    {
+        InProgress,
+        Defeat,
+        Victory
+    };
+
     Game(int windowWidth, int windowHeight);
 
     bool Initialize();
@@ -117,6 +124,8 @@ public:
 
     // Game-specific
     class Player* GetPlayer() { return mPlayer; }
+    void PlayerDied();
+    RunResult GetRunResult() const { return mRunResult; }
 
     void SetHP(int hp) {mHP = hp;};
 
@@ -199,6 +208,7 @@ private:
     Vector2 mBackgroundSize;
     Vector2 mBackgroundPosition;
 
+    RunResult mRunResult = RunResult::InProgress;
     int mEnemiesAlive = 0;
     void ChangeRound();
 
