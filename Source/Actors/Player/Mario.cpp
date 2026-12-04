@@ -22,8 +22,8 @@ Mario::Mario(Game* game, const float forwardSpeed, const float jumpSpeed)
                                                    ColliderLayer::Player);
 
     mDrawComponent = new DrawAnimatedComponent(this,
-                                              "../Assets/Sprites/Mario/Mario.png",
-                                              "../Assets/Sprites/Mario/Mario.json");
+                                              "Sprites/Mario/Mario.png",
+                                              "Sprites/Mario/Mario.json");
 
     mDrawComponent->AddAnimation("Dead", {0});
     mDrawComponent->AddAnimation("idle", {1});

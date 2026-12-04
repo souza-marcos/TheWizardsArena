@@ -5,13 +5,20 @@
 #include "DrawAnimatedComponent.h"
 #include "../../Actors/Actor.h"
 #include "../../Game.h"
+#include "../../AssetPath.h"
 #include "../../Json.h"
 #include <fstream>
 
 DrawAnimatedComponent::DrawAnimatedComponent(class Actor* owner, const std::string &spriteSheetPath, const std::string &spriteSheetData, int drawOrder)
         :DrawSpriteComponent(owner, spriteSheetPath, 0, 0, drawOrder)
 {
-    LoadSpriteSheet(spriteSheetData);
+    const auto path = AssetPath(spriteSheetData);
+    try {
+        LoadSpriteSheet(path);
+    } catch (const nlohmann::json::exception& e) {
+        SDL_Log("Failed to load sprite frames %s: %s", path.c_str(), e.what());
+        mSpriteSheetData.clear();
+    }
 }
 
 void DrawAnimatedComponent::LoadSpriteSheet(const std::string& dataPath)
@@ -36,7 +43,11 @@ void DrawAnimatedComponent::LoadSpriteSheet(const std::string& dataPath)
 
 void DrawAnimatedComponent::Draw(SDL_Renderer* renderer, const Vector3 &modColor)
 {
+    if (!mSpriteSheetSurface || mSpriteSheetData.empty())
+        return;
     int spriteIdx = mAnimations[mAnimName][static_cast<int>(mAnimTimer)];
+    if (spriteIdx < 0 || static_cast<size_t>(spriteIdx) >= mSpriteSheetData.size())
+        return;
     const SDL_Rect* srcRect = &mSpriteSheetData[spriteIdx];
 
     SDL_Rect dstRect = {

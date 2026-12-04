@@ -17,6 +17,7 @@
 #include "CSV.h"
 #include "Random.h"
 #include "Game.h"
+#include "AssetPath.h"
 
 #include <cstring>
 
@@ -100,6 +101,9 @@ bool Game::Initialize()
         return false;
     }
 
+    if (!LoadFont("Fonts/Kenney Bold.ttf") || !LoadFont("Fonts/SMB.ttf"))
+        return false;
+
     // Initialize SDL_mixer
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) == -1)
     {
@@ -181,7 +185,7 @@ void Game::ChangeScene()
     }
     else if (mNextScene == GameScene::Level1)
     {
-        mHUD = new HUD(this, "../Assets/Fonts/SMB.ttf");
+        mHUD = new HUD(this, "Fonts/SMB.ttf");
     
         mGameTimeLimit = 400;
 
@@ -190,65 +194,65 @@ void Game::ChangeScene()
         mMusicHandle = mAudio->PlaySound("theme/Retro Mystic.ogg", true);
         // Set background color
         mBackgroundColor.Set(107.0f, 140.0f, 255.0f);
-        SetBackgroundImage("../Assets/Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
+        SetBackgroundImage("Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
 
         // Initialize actors
-        LoadLevel("../Assets/Levels/1.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        LoadLevel("Levels/1.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level2)
     {
     
-        mHUD = new HUD(this, "../Assets/Fonts/SMB.ttf");
+        mHUD = new HUD(this, "Fonts/SMB.ttf");
         mGameTimeLimit = 400;
 
         // Set background color
         mBackgroundColor.Set(0.0f, 0.0f, 0.0f);
-        SetBackgroundImage("../Assets/Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
+        SetBackgroundImage("Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
 
 
         // Initialize actors
-        LoadLevel("../Assets/Levels/2.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        LoadLevel("Levels/2.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level3)
     {
 
-        mHUD = new HUD(this, "../Assets/Fonts/SMB.ttf");
+        mHUD = new HUD(this, "Fonts/SMB.ttf");
         mGameTimeLimit = 400;
 
         // Set background color
         mBackgroundColor.Set(255.0f, 0.0f, 0.0f);
-        SetBackgroundImage("../Assets/Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
+        SetBackgroundImage("Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
 
 
         // Initialize actors
-        LoadLevel("../Assets/Levels/3.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        LoadLevel("Levels/3.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level4)
     {
 
-        mHUD = new HUD(this, "../Assets/Fonts/SMB.ttf");
+        mHUD = new HUD(this, "Fonts/SMB.ttf");
         mGameTimeLimit = 400;
 
         // Set background color
         mBackgroundColor.Set(150.0f, 150.0f, 0.0f);
-        SetBackgroundImage("../Assets/Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
+        SetBackgroundImage("Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
 
 
         // Initialize actors
-        LoadLevel("../Assets/Levels/4.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        LoadLevel("Levels/4.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level5)
     {
 
-        mHUD = new HUD(this, "../Assets/Fonts/SMB.ttf");
+        mHUD = new HUD(this, "Fonts/SMB.ttf");
         mGameTimeLimit = 400;
 
         // Set background color
         mBackgroundColor.Set(50.0f, 100.0f, 150.0f);
-        SetBackgroundImage("../Assets/Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
+        SetBackgroundImage("Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
 
         // Initialize actors
-        LoadLevel("../Assets/Levels/5.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        LoadLevel("Levels/5.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::GameOver){
         mBackgroundColor.Set(107.0f, 140.0f, 255.0f);
@@ -271,29 +275,29 @@ void Game::ChangeScene()
 }
 
 void Game::LoadGameOverMenu(){
-    auto menu = new UIScreen(this, "../Assets/Fonts/SMB.ttf");
-    SetBackgroundImage("../Assets/Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(mWindowWidth, mWindowHeight));
+    auto menu = new UIScreen(this, "Fonts/SMB.ttf");
+    SetBackgroundImage("Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(mWindowWidth, mWindowHeight));
     if (mEnemiesAlive == 0)
-        menu->AddImage("../Assets/Sprites/Victory.png", Vector2::Zero, Vector2(mWindowWidth + 10, 0.8 *mWindowHeight));
+        menu->AddImage("Sprites/Victory.png", Vector2::Zero, Vector2(mWindowWidth + 10, 0.8 *mWindowHeight));
     else
-        menu->AddImage("../Assets/Sprites/GameOver.png", Vector2::Zero, Vector2(mWindowWidth + 10, 0.8 *mWindowHeight));
+        menu->AddImage("Sprites/GameOver.png", Vector2::Zero, Vector2(mWindowWidth + 10, 0.8 *mWindowHeight));
     menu->AddText("PRESS ANY KEY TO CONTINUE", Vector2(50, 650), Vector2(1000, 30), 30, true);
 }
 
 void Game::LoadMainMenu()
 {
     // Esse método será usado para criar uma tela de UI e adicionar os elementos do menu principal.
-    auto mainMenu = new UIScreen(this, "../Assets/Fonts/Kenney Bold.ttf");
+    auto mainMenu = new UIScreen(this, "Fonts/Kenney Bold.ttf");
 
     // Reset the health
     mHP = 10;
 
     const Vector2 logoSize = Vector2(1080.0f, 567.42f);
     const Vector2 logoPos = Vector2(mWindowWidth/2.0f - logoSize.x/2.0f, 0);
-    mainMenu->AddImage("../Assets/Sprites/Titulo-Wizard's-Arena.png", logoPos, logoSize);
+    mainMenu->AddImage("Sprites/Titulo-Wizard's-Arena.png", logoPos, logoSize);
 
     // Background
-    SetBackgroundImage("../Assets/Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(1080,720));
+    SetBackgroundImage("Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(1080,720));
 
     auto strStart = "START";
     float posStart = (mWindowWidth/3 - std::strlen(strStart) * 16) / 2.0f;
@@ -316,8 +320,8 @@ void Game::LoadMainMenu()
 }
 
 void Game::LoadHowToPlay() {
-    auto HTP = new UIScreen(this, "../Assets/Fonts/Kenney Bold.ttf");
-    SetBackgroundImage("../Assets/Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(mWindowWidth, mWindowHeight));
+    auto HTP = new UIScreen(this, "Fonts/Kenney Bold.ttf");
+    SetBackgroundImage("Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(mWindowWidth, mWindowHeight));
 
     auto str = "CONTROLS";
     HTP->AddText(str, Vector2(mWindowWidth/2 - std::strlen(str) * 25.0f/2, 25), Vector2(std::strlen(str) * 25, 70), 40, false, 2000, Color::Yellow);
@@ -335,8 +339,8 @@ void Game::LoadHowToPlay() {
 }
 
 void Game::LoadCredits() {
-    auto credits = new UIScreen(this, "../Assets/Fonts/SMB.ttf");
-    SetBackgroundImage("../Assets/Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(mWindowWidth, mWindowHeight));
+    auto credits = new UIScreen(this, "Fonts/SMB.ttf");
+    SetBackgroundImage("Sprites/Fundo-tijolos.png", Vector2(0,0), Vector2(mWindowWidth, mWindowHeight));
     auto str = "CREDITS";
     credits->AddText(str, Vector2(mWindowWidth/2 - std::strlen(str) * 25.0f/2, 25), Vector2(std::strlen(str) * 25, 50), 40, false, 2000, Color::Yellow);
     str = "Game made by:";
@@ -370,10 +374,10 @@ void Game::BuildLevel(int** levelData, int width, int height)
 
     // Const map to convert tile ID to block type
     const std::map<int, const std::string> tileMap = {
-        {0, "../Assets/Sprites/Blocks/CenterBrick.png"},
-        {1, "../Assets/Sprites/Blocks/LeftBrick.png"},
-        {2, "../Assets/Sprites/Blocks/RightBrick.png"},
-        {3, "../Assets/Sprites/Blocks/Platform.png"}
+        {0, "Sprites/Blocks/CenterBrick.png"},
+        {1, "Sprites/Blocks/LeftBrick.png"},
+        {2, "Sprites/Blocks/RightBrick.png"},
+        {3, "Sprites/Blocks/Platform.png"}
     };
     mEnemiesAlive = 0;
 
@@ -435,7 +439,7 @@ void Game::BuildLevel(int** levelData, int width, int height)
 
 int **Game::ReadLevelData(const std::string& fileName, int width, int height)
 {
-    std::ifstream file(fileName);
+    std::ifstream file(AssetPath(fileName));
     if (!file.is_open())
     {
         SDL_Log("Failed to load paths: %s", fileName.c_str());
@@ -941,10 +945,11 @@ void Game::SetBackgroundImage(const std::string& texturePath, const Vector2 &pos
 
 SDL_Texture* Game::LoadTexture(const std::string& texturePath)
 {
-    SDL_Surface* surface = IMG_Load(texturePath.c_str());
+    const auto path = AssetPath(texturePath);
+    SDL_Surface* surface = IMG_Load(path.c_str());
 
     if (!surface) {
-        SDL_Log("Failed to load image: %s", IMG_GetError());
+        SDL_Log("Failed to load image %s: %s", path.c_str(), IMG_GetError());
         return nullptr;
     }
 
@@ -964,7 +969,10 @@ UIFont* Game::LoadFont(const std::string& fileName)
 {
     if (mFonts.count(fileName) > 0) return mFonts[fileName];
     UIFont *font = new UIFont(mRenderer);
-    if (not font->Load(fileName)) {
+    const auto path = AssetPath(fileName);
+    if (!font->Load(path)) {
+        SDL_Log("Failed to load font %s: %s", path.c_str(), TTF_GetError());
+        font->Unload();
         delete font;
         return nullptr;
     }

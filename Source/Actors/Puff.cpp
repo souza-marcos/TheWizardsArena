@@ -10,8 +10,8 @@ Puff::Puff(Game* game, Vector2 pos, float desappearTimer, PuffType type)
     if(type == PuffType::Smoke){
         mDrawComponent = new DrawAnimatedComponent(
             this,
-            "../Assets/Sprites/Explosion/MagicExplosion.png",
-            "../Assets/Sprites/Explosion/MagicExplosion.json"
+            "Sprites/Explosion/MagicExplosion.png",
+            "Sprites/Explosion/MagicExplosion.json"
         );
 
         mDrawComponent->AddAnimation("explode", {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11});
@@ -23,8 +23,8 @@ Puff::Puff(Game* game, Vector2 pos, float desappearTimer, PuffType type)
 
         mDrawComponent = new DrawAnimatedComponent(
             this,
-            "../Assets/Sprites/Explosion/PreExplosion.png",
-            "../Assets/Sprites/Explosion/PreExplosion.json"
+            "Sprites/Explosion/PreExplosion.png",
+            "Sprites/Explosion/PreExplosion.json"
         );
 
         mDrawComponent->AddAnimation("explode", {0, 1, 2, 3, 4, 5, 6, 7, 8, 9});

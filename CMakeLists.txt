@@ -13,6 +13,7 @@ find_package(SDL2_mixer REQUIRED)
 
 add_executable(${PROJECT_NAME}
         Source/Main.cpp
+        Source/AssetPath.cpp
         Source/Math.cpp
         Source/Random.cpp
         Source/Actors/Actor.cpp
@@ -76,3 +77,11 @@ add_executable(${PROJECT_NAME}
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE SDL2::SDL2main SDL2::SDL2 SDL2_image::SDL2_image SDL2_ttf::SDL2_ttf SDL2_mixer::SDL2_mixer)
+
+
+add_custom_target(arena_assets
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/Assets" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/Assets"
+    VERBATIM
+)
+add_dependencies(${PROJECT_NAME} arena_assets)

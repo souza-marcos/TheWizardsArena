@@ -15,8 +15,8 @@ Ghost::Ghost(Game* game, std::vector<Vector2> patrolPath) :
 
     mDrawComponent = new DrawAnimatedComponent(
         this, 
-        "../Assets/Sprites/Ghost/Ghost_normal_angry.png",
-        "../Assets/Sprites/Ghost/Ghost_normal_angry.json"
+        "Sprites/Ghost/Ghost_normal_angry.png",
+        "Sprites/Ghost/Ghost_normal_angry.json"
     );
 
     mDrawComponent->AddAnimation("walk", {0, 1, 2, 3});

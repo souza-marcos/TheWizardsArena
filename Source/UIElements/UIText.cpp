@@ -29,13 +29,16 @@ void UIText::SetText(const std::string &text)
         SDL_DestroyTexture(mTextTexture),
         mTextTexture = nullptr;
 
+    mText = text;
+    if (!mFont)
+        return;
+
     mTextTexture = mFont->RenderText(
         text,
         mColor,
         mPointSize,
         mWrapLength
     );
-    mText = text;
 }
 
 void UIText::Draw(SDL_Renderer *renderer, const Vector2 &screenPos, Uint8 alpha)

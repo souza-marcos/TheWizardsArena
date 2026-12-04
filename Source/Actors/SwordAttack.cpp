@@ -19,7 +19,7 @@ SwordAttack::SwordAttack(class Game *game, class Player* owner, float deathTimer
     mColliderComponent = new AABBColliderComponent(this, 0, 0, 50*SIZE_MULTIPLIER, 45*SIZE_MULTIPLIER, ColliderLayer::Attack, false,
                                                    false);
 
-    mDrawComponent = new DrawAnimatedComponent(this, "../Assets/Sprites/Warrior/Slash.png", "../Assets/Sprites/Warrior/Slash.json");
+    mDrawComponent = new DrawAnimatedComponent(this, "Sprites/Warrior/Slash.png", "Sprites/Warrior/Slash.json");
 
     mDrawComponent->AddAnimation("Attack", {0,1});
     mDrawComponent->SetAnimFPS(10.0f);

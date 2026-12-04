@@ -1,4 +1,5 @@
 #include "AudioSystem.h"
+#include "AssetPath.h"
 #include "SDL.h"
 #include "SDL_mixer.h"
 #include <filesystem>
@@ -193,14 +194,12 @@ void AudioSystem::CacheAllSounds()
 {
 #ifndef __clang_analyzer__
 	std::error_code ec{};
-	for (const auto& rootDirEntry : std::filesystem::directory_iterator{"Assets/Sounds", ec})
+	for (const auto& rootDirEntry : std::filesystem::recursive_directory_iterator{AssetPath("Sounds"), ec})
 	{
 		std::string extension = rootDirEntry.path().extension().string();
-		if (extension == ".ogg" || extension == ".wav")
+		if (extension == ".ogg" || extension == ".wav" || extension == ".mp3")
 		{
-			std::string fileName = rootDirEntry.path().stem().string();
-			fileName += extension;
-			CacheSound(fileName);
+			CacheSound(rootDirEntry.path().lexically_relative(AssetPath("Sounds")).generic_string());
 		}
 	}
 #endif
@@ -223,8 +222,7 @@ void AudioSystem::CacheSound(const std::string& soundName)
 //       "Assets/Sounds/ChompLoop.wav".
 Mix_Chunk* AudioSystem::GetSound(const std::string& soundName)
 {
-	std::string fileName = "../Assets/Sounds/";
-	fileName += soundName;
+	const std::string fileName = AssetPath("Sounds/" + soundName);
 
 	Mix_Chunk* chunk = nullptr;
 	auto iter = mSounds.find(fileName);

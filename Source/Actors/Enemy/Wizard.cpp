@@ -30,8 +30,8 @@ Wizard::Wizard(Game* game, std::vector<Vector2> pointsTeleport, float teleportTi
 
     mDrawComponent = new DrawAnimatedComponent(
         this,
-        "../Assets/Sprites/Wizard/Wizard.png",
-        "../Assets/Sprites/Wizard/Wizard.json"
+        "Sprites/Wizard/Wizard.png",
+        "Sprites/Wizard/Wizard.json"
     );
 
     mDrawComponent->AddAnimation("walk", {0, 1, 2, 3});

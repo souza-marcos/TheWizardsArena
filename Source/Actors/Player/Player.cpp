@@ -29,8 +29,8 @@ Player::Player(Game *game, int healthPoints, float forwardSpeed, float jumpSpeed
     // mColliderComponent = new AABBColliderComponent(this, 32, 0, 32, 48, ColliderLayer::Player);
     //
     // mDrawComponent = new DrawAnimatedComponent(this,
-    //     "../Assets/Sprites/Warrior/Warrior.png",
-    //     "../Assets/Sprites/Warrior/Warrior.json");
+    //     "Sprites/Warrior/Warrior.png",
+    //     "Sprites/Warrior/Warrior.json");
     //
     // mDrawComponent->AddAnimation("Idle", {0});
     // mDrawComponent->AddAnimation("Walk", {0,1,2,3});

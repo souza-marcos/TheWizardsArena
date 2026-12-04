@@ -3,6 +3,7 @@
 //
 
 #include "UIImage.h"
+#include "../AssetPath.h"
 
 UIImage::UIImage(const std::string &imagePath, const Vector2 &pos, const Vector2 &size, const Vector3 &color, SDL_Renderer* renderer)
     : UIElement(pos, size, color),
@@ -10,10 +11,11 @@ UIImage::UIImage(const std::string &imagePath, const Vector2 &pos, const Vector2
     mTexture(nullptr)
 {
     
-    SDL_Surface* surface = IMG_Load(imagePath.c_str());
+    const auto path = AssetPath(imagePath);
+    SDL_Surface* surface = IMG_Load(path.c_str());
 
     if (!surface) {
-        SDL_Log("Failed to load image: %s", IMG_GetError());
+        SDL_Log("Failed to load image %s: %s", path.c_str(), IMG_GetError());
         return;
     }
 
