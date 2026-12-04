@@ -11,13 +11,11 @@
 DrawAnimatedComponent::DrawAnimatedComponent(class Actor* owner, const std::string &spriteSheetPath, const std::string &spriteSheetData, int drawOrder)
         :DrawSpriteComponent(owner, spriteSheetPath, 0, 0, drawOrder)
 {
-    LoadSpriteSheet(spriteSheetPath, spriteSheetData);
+    LoadSpriteSheet(spriteSheetData);
 }
 
 DrawAnimatedComponent::~DrawAnimatedComponent()
 {
-    DrawSpriteComponent::~DrawSpriteComponent();
-
     for (const auto& rect : mSpriteSheetData)
     {
         delete rect;
@@ -25,11 +23,8 @@ DrawAnimatedComponent::~DrawAnimatedComponent()
     mSpriteSheetData.clear();
 }
 
-void DrawAnimatedComponent::LoadSpriteSheet(const std::string& texturePath, const std::string& dataPath)
+void DrawAnimatedComponent::LoadSpriteSheet(const std::string& dataPath)
 {
-    // Load sprite sheet texture
-    mSpriteSheetSurface = mOwner->GetGame()->LoadTexture(texturePath);
-
     // Load sprite sheet data
     std::ifstream spriteSheetFile(dataPath);
     nlohmann::json spriteSheetData = nlohmann::json::parse(spriteSheetFile);

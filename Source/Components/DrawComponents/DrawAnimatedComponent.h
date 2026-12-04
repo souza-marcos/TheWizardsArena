@@ -29,7 +29,7 @@ public:
     void AddAnimation(const std::string& name, const std::vector<int>& images);
 
 private:
-    void LoadSpriteSheet(const std::string& texturePath, const std::string& dataPath);
+    void LoadSpriteSheet(const std::string& dataPath);
 
     // Vector of sprites
     std::vector<SDL_Rect*> mSpriteSheetData;
