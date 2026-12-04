@@ -7,6 +7,7 @@
 // ----------------------------------------------------------------
 
 #include "Game.h"
+#include <cstdlib>
 
 //Screen dimension constants
 const int SCREEN_WIDTH = 1080;
@@ -21,5 +22,5 @@ int main(int argc, char** argv)
         game.RunLoop();
     }
     game.Shutdown();
-    return 0;
+    return success ? EXIT_SUCCESS : EXIT_FAILURE;
 }

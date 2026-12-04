@@ -80,6 +80,8 @@ bool Game::Initialize()
 
     mRenderer = SDL_CreateRenderer(mWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
     if (!mRenderer)
+        mRenderer = SDL_CreateRenderer(mWindow, -1, SDL_RENDERER_SOFTWARE);
+    if (!mRenderer)
     {
         SDL_Log("Failed to create renderer: %s", SDL_GetError());
         return false;
@@ -677,8 +679,13 @@ void Game::UpdateGame()
 void Game::UpdateSceneManager(float deltaTime)
 {
 
-    if(mGameScene == GameScene::GameOver){
+    if (mSceneManagerState == SceneManagerState::Entering && mFadeTime <= 0.0f) {
+        ChangeScene();
+        mSceneManagerState = SceneManagerState::None;
+        mFade = 0;
+        return;
     }
+
     if (mSceneManagerState == SceneManagerState::Entering) {
         mSceneManagerTimer -= deltaTime;
         mFade = 255.0f - mSceneManagerTimer/mFadeTime * 255.0f;

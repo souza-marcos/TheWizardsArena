@@ -155,7 +155,7 @@ private:
     bool mDebugMode;
 
     // Spatial Hashing for collision detection
-    class SpatialHashing* mSpatialHashing;
+    class SpatialHashing* mSpatialHashing = nullptr;
 
     // All the UI elements
     std::vector<class UIScreen*> mUIStack;
@@ -175,7 +175,7 @@ private:
 
     // Track actors state
     bool mIsRunning;
-    GamePlayState mGamePlayState;
+    GamePlayState mGamePlayState = GamePlayState::Playing;
 
     // Track level state
     GameScene mGameScene;
@@ -204,6 +204,6 @@ private:
     int mEnemiesAlive = 0;
     void ChangeRound();
 
-    int mFade;
-    float mFadeTime;
+    int mFade = 0;
+    float mFadeTime = 0.0f;
 };
