@@ -11,7 +11,6 @@ class DrawAnimatedComponent : public DrawSpriteComponent {
 public:
     // (Lower draw order corresponds with further back)
     DrawAnimatedComponent(class Actor* owner, const std::string &spriteSheetPath, const std::string &spriteSheetData, int drawOrder = 100);
-    ~DrawAnimatedComponent() override;
 
     void Draw(SDL_Renderer* renderer, const Vector3 &modColor = Color::White) override;
     void Update(float deltaTime) override;
@@ -32,7 +31,7 @@ private:
     void LoadSpriteSheet(const std::string& dataPath);
 
     // Vector of sprites
-    std::vector<SDL_Rect*> mSpriteSheetData;
+    std::vector<SDL_Rect> mSpriteSheetData;
 
     // Map of animation name to vector of textures corresponding to the animation
     std::unordered_map<std::string, std::vector<int>> mAnimations;

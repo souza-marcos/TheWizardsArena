@@ -14,38 +14,30 @@ DrawAnimatedComponent::DrawAnimatedComponent(class Actor* owner, const std::stri
     LoadSpriteSheet(spriteSheetData);
 }
 
-DrawAnimatedComponent::~DrawAnimatedComponent()
-{
-    for (const auto& rect : mSpriteSheetData)
-    {
-        delete rect;
-    }
-    mSpriteSheetData.clear();
-}
-
 void DrawAnimatedComponent::LoadSpriteSheet(const std::string& dataPath)
 {
     // Load sprite sheet data
     std::ifstream spriteSheetFile(dataPath);
     nlohmann::json spriteSheetData = nlohmann::json::parse(spriteSheetFile);
 
-    SDL_Rect* rect = nullptr;
-    for(const auto& frame : spriteSheetData["frames"]) {
-
-        int x = frame["frame"]["x"].get<int>();
-        int y = frame["frame"]["y"].get<int>();
-        int w = frame["frame"]["w"].get<int>();
-        int h = frame["frame"]["h"].get<int>();
-        rect = new SDL_Rect({x, y, w, h});
-
-        mSpriteSheetData.emplace_back(rect);
+    const auto& frames = spriteSheetData.at("frames");
+    mSpriteSheetData.reserve(frames.size());
+    for (size_t i = 0; i < frames.size(); ++i) {
+        // Some exports store frame indices as object keys.
+        const auto& frame = (frames.is_array() ? frames.at(i) : frames.at(std::to_string(i))).at("frame");
+        mSpriteSheetData.push_back({
+            frame.at("x").get<int>(),
+            frame.at("y").get<int>(),
+            frame.at("w").get<int>(),
+            frame.at("h").get<int>()
+        });
     }
 }
 
 void DrawAnimatedComponent::Draw(SDL_Renderer* renderer, const Vector3 &modColor)
 {
     int spriteIdx = mAnimations[mAnimName][static_cast<int>(mAnimTimer)];
-    SDL_Rect* srcRect = mSpriteSheetData[spriteIdx];
+    const SDL_Rect* srcRect = &mSpriteSheetData[spriteIdx];
 
     SDL_Rect dstRect = {
             static_cast<int>(mOwner->GetPosition().x - mOwner->GetGame()->GetCameraPos().x),
