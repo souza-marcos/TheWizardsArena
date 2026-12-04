@@ -59,6 +59,7 @@ SoundHandle AudioSystem::PlaySound(const std::string& soundName, bool looping)
 	for (int i = 0; i < static_cast<int>(mChannels.size()); ++i) {
 		if (!mChannels[i].IsValid() || !Mix_Playing(i)) {
 			availableChannel = i;
+			mHandleMap.erase(mChannels[i]);
 			break;
 		}
 	}
@@ -123,9 +124,10 @@ void AudioSystem::StopSound(SoundHandle sound)
 		SDL_Log("The sound not exists in the map!");
 		return;
 	}
-	Mix_HaltChannel(it->second.mChannel);
+	const int channel = it->second.mChannel;
+	Mix_HaltChannel(channel);
 	mHandleMap.erase(it);
-	mChannels[it->second.mChannel].Reset();
+	mChannels[channel].Reset();
 }
 
 // Pauses the sound if it is currently playing
