@@ -170,6 +170,7 @@ void Game::ChangeScene()
     // Reset scene manager state
     mSpatialHashing = new SpatialHashing(TILE_SIZE * 4.0f, LEVEL_WIDTH * TILE_SIZE, LEVEL_HEIGHT * TILE_SIZE);
 
+    bool levelLoaded = true;
     // Scene Manager FSM: using if/else instead of switch
     if (mNextScene == GameScene::MainMenu)
     {
@@ -197,7 +198,7 @@ void Game::ChangeScene()
         SetBackgroundImage("Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
 
         // Initialize actors
-        LoadLevel("Levels/1.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        levelLoaded = LoadLevel("Levels/1.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level2)
     {
@@ -211,7 +212,7 @@ void Game::ChangeScene()
 
 
         // Initialize actors
-        LoadLevel("Levels/2.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        levelLoaded = LoadLevel("Levels/2.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level3)
     {
@@ -225,7 +226,7 @@ void Game::ChangeScene()
 
 
         // Initialize actors
-        LoadLevel("Levels/3.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        levelLoaded = LoadLevel("Levels/3.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level4)
     {
@@ -239,7 +240,7 @@ void Game::ChangeScene()
 
 
         // Initialize actors
-        LoadLevel("Levels/4.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        levelLoaded = LoadLevel("Levels/4.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::Level5)
     {
@@ -252,7 +253,7 @@ void Game::ChangeScene()
         SetBackgroundImage("Sprites/background.png", Vector2(TILE_SIZE,TILE_SIZE), Vector2((mWindowWidth-(3*TILE_SIZE))*SIZE_MULTIPLIER, (mWindowHeight-(3*TILE_SIZE))*SIZE_MULTIPLIER));
 
         // Initialize actors
-        LoadLevel("Levels/5.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
+        levelLoaded = LoadLevel("Levels/5.csv", LEVEL_WIDTH, LEVEL_HEIGHT);
     }
     else if (mNextScene == GameScene::GameOver){
         mBackgroundColor.Set(107.0f, 140.0f, 255.0f);
@@ -270,6 +271,13 @@ void Game::ChangeScene()
     else if (mNextScene == GameScene::Credits) {
         LoadCredits();
     }
+    if (!levelLoaded) {
+        mNextScene = GameScene::MainMenu;
+        ChangeScene();
+        mUIStack.back()->AddText("COULD NOT LOAD LEVEL", Vector2(330, 570), Vector2(420, 35), 30);
+        return;
+    }
+
     // Set new scene
     mGameScene = mNextScene;
 }
@@ -355,23 +363,22 @@ void Game::LoadCredits() {
     credits->AddText(str, Vector2(150, 625), Vector2(std::strlen(str) * 25, 30), 40, true, 2000);
 }
 
-void Game::LoadLevel(const std::string& levelName, const int levelWidth, const int levelHeight)
+bool Game::LoadLevel(const std::string& levelName, int levelWidth, int levelHeight)
 {
-    // Load level data
-    int **mLevelData = ReadLevelData(levelName, levelWidth, levelHeight);
-
-    if (!mLevelData) {
-        SDL_Log("Failed to load level data");
-        return;
+    const auto path = AssetPath(levelName);
+    std::ifstream file(path);
+    const auto level = CSVHelper::ReadLevel(file, levelWidth, levelHeight);
+    if (!level) {
+        SDL_Log("Could not load valid level data from %s", path.c_str());
+        return false;
     }
 
-    // Instantiate level actors
-    BuildLevel(mLevelData, levelWidth, levelHeight);
+    BuildLevel(*level, levelWidth, levelHeight);
+    return true;
 }
 
-void Game::BuildLevel(int** levelData, int width, int height)
+void Game::BuildLevel(const std::vector<int>& levelData, int width, int height)
 {
-
     // Const map to convert tile ID to block type
     const std::map<int, const std::string> tileMap = {
         {0, "Sprites/Blocks/CenterBrick.png"},
@@ -381,11 +388,11 @@ void Game::BuildLevel(int** levelData, int width, int height)
     };
     mEnemiesAlive = 0;
 
-    for (int y = 0; y < LEVEL_HEIGHT; ++y)
+    for (int y = 0; y < height; ++y)
     {
-        for (int x = 0; x < LEVEL_WIDTH; ++x)
+        for (int x = 0; x < width; ++x)
         {
-            int tile = levelData[y][x];
+            int tile = levelData[static_cast<size_t>(y) * width + x];
 
             if (tile == 4) { //Spikes
                 Spikes* spikes = new Spikes(this);
@@ -435,52 +442,6 @@ void Game::BuildLevel(int** levelData, int width, int height)
             }
         }
     }
-}
-
-int **Game::ReadLevelData(const std::string& fileName, int width, int height)
-{
-    std::ifstream file(AssetPath(fileName));
-    if (!file.is_open())
-    {
-        SDL_Log("Failed to load paths: %s", fileName.c_str());
-        return nullptr;
-    }
-
-    // Create a 2D array of size width and height to store the level data
-    int** levelData = new int*[height];
-    for (int i = 0; i < height; ++i)
-    {
-        levelData[i] = new int[width];
-    }
-
-    // Read the file line by line
-    int row = 0;
-
-    std::string line;
-    while (!file.eof())
-    {
-        std::getline(file, line);
-        if(!line.empty())
-        {
-            auto tiles = CSVHelper::Split(line);
-
-            if (tiles.size() != width) {
-                SDL_Log("Invalid level data");
-                return nullptr;
-            }
-
-            for (int i = 0; i < width; ++i) {
-                levelData[row][i] = tiles[i];
-            }
-        }
-
-        ++row;
-    }
-
-    // Close the file
-    file.close();
-
-    return levelData;
 }
 
 void Game::RunLoop()

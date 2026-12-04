@@ -75,7 +75,7 @@ public:
 
     void LoadCredits();
 
-    void LoadLevel(const std::string& levelName, const int levelWidth, const int levelHeight);
+    bool LoadLevel(const std::string& levelName, int levelWidth, int levelHeight);
 
     void LoadGameOverMenu();
 
@@ -147,9 +147,7 @@ private:
     // HUD functions
     void UpdateLevelTime(float deltaTime);
 
-    // Load the level from a CSV file as a 2D array
-    int **ReadLevelData(const std::string& fileName, int width, int height);
-    void BuildLevel(int** levelData, int width, int height);
+    void BuildLevel(const std::vector<int>& levelData, int width, int height);
 
     // Debug
     bool mDebugMode;
