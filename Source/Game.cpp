@@ -445,12 +445,24 @@ void Game::BuildLevel(const std::vector<int>& levelData, int width, int height)
 
 void Game::RunLoop()
 {
-    while (mIsRunning)
-    {
-        ProcessInput();
-        UpdateGame();
-        GenerateOutput();
+    while (mIsRunning) {
+        while (!SDL_TICKS_PASSED(SDL_GetTicks(), mTicksCount + 16)) {
+        }
+        const Uint32 now = SDL_GetTicks();
+        const float deltaTime = std::min((now - mTicksCount) / 1000.0f, 0.05f);
+        mTicksCount = now;
+        RunFrame(deltaTime);
     }
+}
+
+void Game::RunFrame(float deltaTime)
+{
+    ProcessInput();
+    if (!mIsRunning)
+        return;
+
+    UpdateGame(deltaTime);
+    GenerateOutput();
 }
 
 void Game::ProcessInput()
@@ -604,18 +616,8 @@ void Game::ChangeRound()
     }
 }
 
-void Game::UpdateGame()
+void Game::UpdateGame(float deltaTime)
 {
-    while (!SDL_TICKS_PASSED(SDL_GetTicks(), mTicksCount + 16));
-
-    float deltaTime = (SDL_GetTicks() - mTicksCount) / 1000.0f;
-    if (deltaTime > 0.05f)
-    {
-        deltaTime = 0.05f;
-    }
-
-    mTicksCount = SDL_GetTicks();
-
     if (mGamePlayState == GamePlayState::Playing) {
         UpdateActors(deltaTime);
         if (mPlayer && mGamePlayState == GamePlayState::Playing)

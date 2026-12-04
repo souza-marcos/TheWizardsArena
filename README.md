@@ -23,6 +23,23 @@ Comandos do personagem:
 	 
   O jogo possui 5 rounds, de forma que começa o próximo round ao matar todos os inimigos do round atual. O objetivo do jogo é vencer todos os rounds, ou seja, vencer todos os inimigos, antes que sua vida chegue ao fim.
 
+# Compilação e testes automatizados
+
+O projeto usa CMake 3.26 ou superior, C++17, SDL2 2.32.2 e as bibliotecas
+SDL2_image, SDL2_ttf e SDL2_mixer.
+
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+O build copia os arquivos de `Assets` para junto do executável. Os testes unitários
+cobrem a leitura dos mapas e os cálculos de movimento. Os testes funcionais usam
+os drivers virtuais do SDL e rodam sem janela ou dispositivo de áudio.
+
+Para compilar só o jogo, configure com `-DBUILD_TESTING=OFF`.
+
 # Funcionalidades a serem testadas:
 - Movimentação do personagem e da câmera
 - Combate: Ataques do personagem e dano recebido

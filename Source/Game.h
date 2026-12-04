@@ -66,6 +66,7 @@ public:
 
     bool Initialize();
     void RunLoop();
+    void RunFrame(float deltaTime);
     void Shutdown();
     void Quit() { mIsRunning = false; }
 
@@ -144,7 +145,7 @@ public:
 
 private:
     void ProcessInput();
-    void UpdateGame();
+    void UpdateGame(float deltaTime);
     void UpdateCamera();
     void GenerateOutput();
 

@@ -11,8 +11,7 @@ find_package(SDL2_image REQUIRED)
 find_package(SDL2_ttf REQUIRED)
 find_package(SDL2_mixer REQUIRED)
 
-add_executable(${PROJECT_NAME}
-        Source/Main.cpp
+add_library(arena_core STATIC
         Source/AssetPath.cpp
         Source/Math.cpp
         Source/Random.cpp
@@ -76,7 +75,11 @@ add_executable(${PROJECT_NAME}
         Source/SpatialHashing.h
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE SDL2::SDL2main SDL2::SDL2 SDL2_image::SDL2_image SDL2_ttf::SDL2_ttf SDL2_mixer::SDL2_mixer)
+target_include_directories(arena_core PUBLIC Source)
+target_link_libraries(arena_core PUBLIC SDL2::SDL2 SDL2_image::SDL2_image SDL2_ttf::SDL2_ttf SDL2_mixer::SDL2_mixer)
+
+add_executable(${PROJECT_NAME} Source/Main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE SDL2::SDL2main arena_core)
 
 
 add_custom_target(arena_assets
@@ -85,3 +88,9 @@ add_custom_target(arena_assets
     VERBATIM
 )
 add_dependencies(${PROJECT_NAME} arena_assets)
+
+
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(Tests)
+endif()
